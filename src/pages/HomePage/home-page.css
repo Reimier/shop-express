@@ -1,0 +1,50 @@
+
+
+
+.home-container{
+
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 50px;
+
+}
+
+.home-header{
+
+    width: 530px;
+    height: 60px;
+    background-color: rgb(255, 255, 255);
+    margin-top: 150px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    padding: 20px;
+    transition: 0.3s;
+ 
+}
+
+
+.home-header:hover{
+    
+    transition: 0.3s;
+    background-color: rgb(210, 210, 210);
+   
+}
+
+.left-head h2{
+
+    margin: 0px;
+
+}
+
+.left-head p{
+    color: #FF5722;
+}
+
+.pic-sale{
+
+    display: flex;
+    border-radius: 50px;
+
+}

@@ -1,0 +1,35 @@
+
+
+.product-card {
+    border-radius: 12px;
+    padding: 12px;
+    width: 130px;
+    text-decoration: none;
+    color: black;
+    transition: 0.3s;
+    background-color: white;
+
+    display: flex;              
+    flex-direction: column;     
+    justify-content: space-between; 
+    gap: 8px;                  
+}
+
+
+.product-card:hover{
+
+    transition: 0.3s;
+    background-color: rgb(210, 210, 210);
+    cursor: pointer;
+}
+
+.product-card img{
+
+    width: 100%;
+
+}
+
+#price{
+
+    color: #FF5722;
+}

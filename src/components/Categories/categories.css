@@ -1,0 +1,33 @@
+.categories-container{
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 30px;
+    background-color: rgb(255, 255, 255);
+    position: fixed; 
+    top: 74px; 
+    width: 100%;
+    z-index: 1000;
+
+}
+
+.categories{
+
+    display: flex;
+    gap: 30px;
+    margin-right: 60px;
+    
+}
+
+
+.categories a{
+    color: rgb(100, 100, 100);
+}
+
+.categories a:hover{
+    color: #FF5722;
+}
+
+
+
