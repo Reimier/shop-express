@@ -15,7 +15,7 @@ export default function NavBar2(){
 
                 <div id="brand-container">
 
-                <img src="/logo.png" alt="logo"></img>
+                <img src={`${import.meta.env.BASE_URL}logo.png`} alt="logo"></img>
 
                 </div>
 

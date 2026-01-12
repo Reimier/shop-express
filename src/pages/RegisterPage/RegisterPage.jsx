@@ -49,7 +49,7 @@ export default function RegisterPage(){
             
                     <div className="large-logo" >
 
-                        <img src="/large-logo.png" alt="logo"></img>
+                        <img src={`${import.meta.env.BASE_URL}large-logo.png`} alt="logo"></img>
 
                     </div>
 
