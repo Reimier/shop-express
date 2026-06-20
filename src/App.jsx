@@ -14,6 +14,7 @@ import ProfilePage from "./pages/ProfilePage/ProfilePage";
 import ContactPage from "./pages/ContactPage/ContactPage";
 import CategoryPage from "./pages/CategoryPage/CategoryPage";
 import Footer from "./components/Footer/Footer";
+import ScrollToTop from "./ScrollToTop";
 
 function App() {
   const [user, setUser] = useState();
@@ -50,6 +51,7 @@ function App() {
   return (
     <>
       <HashRouter>
+        <ScrollToTop></ScrollToTop>
         {!user && (
           <>
             <NavBar />
