@@ -1,5 +1,16 @@
 # Update Logs
 
+## [2026-08-29] - Fix Browser Caching & Stale UI on Initial Visit
+
+### Summary
+Fixed the issue where first-time visitors or direct URL visits saw the stale/old UI until refreshing by implementing cache-busting meta headers and service worker unregistration.
+
+### Changes Made
+1. **Cache Control Headers (`index.html`)**:
+   - Added `<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />`, `<meta http-equiv="Pragma" content="no-cache" />`, and `<meta http-equiv="Expires" content="0" />` to force browsers to always revalidate `index.html` rather than serving stale hashed bundle references.
+2. **Service Worker Cleanup (`src/main.jsx`)**:
+   - Added automatic deregistration of any stale background service workers on initialization.
+
 ## [2026-08-29] - Comprehensive Responsive Design Upgrade
 
 ### Summary
