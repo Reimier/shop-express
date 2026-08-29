@@ -1,50 +1,119 @@
-
-
-
-.home-container{
-
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 50px;
-
+.home-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding-top: 130px;
+  padding-bottom: 30px;
 }
 
-.home-header{
-
-    width: 530px;
-    height: 60px;
-    background-color: rgb(255, 255, 255);
-    margin-top: 150px;
-    border-radius: 12px;
-    display: flex;
-    justify-content: space-between;
-    padding: 20px;
-    transition: 0.3s;
- 
+.home-banners {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  width: 100%;
+  max-width: 1240px;
+  padding: 0 20px;
 }
 
-
-.home-header:hover{
-    
-    transition: 0.3s;
-    background-color: rgb(210, 210, 210);
-   
+.home-header {
+  flex: 1 1 320px;
+  max-width: 590px;
+  min-height: 90px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  gap: 16px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  border: 1px solid #f0f0f0;
+  transition: all 0.25s ease;
 }
 
-.left-head h2{
-
-    margin: 0px;
-
+.home-header:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+  background-color: #ffffff;
 }
 
-.left-head p{
-    color: #FF5722;
+.left-head h2 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 4px;
 }
 
-.pic-sale{
+.left-head p {
+  color: #FF5722;
+  font-size: 13px;
+  font-weight: 600;
+}
 
-    display: flex;
-    border-radius: 50px;
+.pic-sale {
+  height: 65px;
+  width: auto;
+  max-width: 120px;
+  object-fit: cover;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
 
+@media (max-width: 768px) {
+  .home-container {
+    padding-top: 120px;
+  }
+
+  .home-banners {
+    padding: 0 16px;
+    gap: 12px;
+  }
+
+  .home-header {
+    padding: 12px 16px;
+    min-height: 75px;
+  }
+
+  .left-head h2 {
+    font-size: 17px;
+  }
+
+  .left-head p {
+    font-size: 12px;
+  }
+
+  .pic-sale {
+    height: 55px;
+    max-width: 100px;
+  }
+}
+
+@media (max-width: 480px) {
+  .home-container {
+    padding-top: 115px;
+  }
+
+  .home-banners {
+    padding: 0 12px;
+  }
+
+  .home-header {
+    flex-direction: row;
+    padding: 10px 14px;
+  }
+
+  .left-head h2 {
+    font-size: 15px;
+  }
+
+  .left-head p {
+    font-size: 11px;
+  }
+
+  .pic-sale {
+    height: 48px;
+    max-width: 80px;
+  }
 }

@@ -1,10 +1,11 @@
-
 .container-register {
   display: flex;
   justify-content: center;
   align-items: center;
-  margin-top: 135px;
-  gap: 200px;
+  gap: 60px;
+  max-width: 960px;
+  margin: 0 auto 40px;
+  padding: 0 20px;
 }
 
 label{
@@ -12,87 +13,114 @@ label{
     color: #000;
 }
 
-.name{
-
+.name-row {
   display: flex;
-  gap: 2px;
+  gap: 12px;
+  width: 100%;
 }
 
-.input-name input{
-
-    background-color: #fff;
-    padding: 1rem;
-    padding-right: 25px;
-    width: 122px;
-    font-size: 0.875rem;
-    line-height: 1.25rem;
-    border-radius: 0.5rem;
-    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-    outline: none;
-    border: 1px solid #e5e7eb;
-    margin: 5px;
+.name-row .input-container {
+  flex: 1;
+  min-width: 0;
 }
 
-.form {
-    background-color: #fff;
-    display: block;
-    padding: 20px;
-    max-width: 550px;
-    border-radius: 0.5rem;
-    border-style: solid;
-    border-width: 1px;
-    box-shadow: 0px 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
-  }
+.container-register .form {
+  background-color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  padding: 28px 24px;
+  flex: 1 1 360px;
+  max-width: 440px;
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
 
-  .form-title {
-    font-size: 20px;
-    margin-top: 15px;
-    margin-bottom: 25px;
-    font-weight: 600;
-    text-align: center;
-    color: #000;
-  }
+.container-register .form-title {
+  font-size: 20px;
+  margin-bottom: 20px;
+  font-weight: 700;
+  text-align: center;
+  color: #111827;
+}
 
-  .input-container input, .form button {
-    outline: none;
-    border: 1px solid #e5e7eb;
-    margin: 5px;
-  }
+.container-register .input-container {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+  width: 100%;
+}
 
-  .input-container input {
-    background-color: #fff;
-    padding: 1rem;
-    padding-right: 25px;
-    font-size: 0.875rem;
-    line-height: 1.25rem;
-    width: 300px;
-    border-radius: 0.5rem;
-    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-  }
+.container-register .input-container label {
+  color: #374151;
+  font-size: 13px;
+  font-weight: 600;
+}
 
-  .submit {
-    display: block;
-    padding-top: 0.75rem;
-    padding-bottom: 0.75rem;
-    padding-left: 1.25rem;
-    padding-right: 1.25rem;
-    background-color: #FF5722;
-    color: #ffffff;
-    font-size: 0.875rem;
-    line-height: 1.25rem;
-    font-weight: 500;
-    width: 100%;
-    border-radius: 0.5rem;
-    text-transform: uppercase;
-  }
+.container-register .input-container input {
+  background-color: #ffffff;
+  padding: 10px 14px;
+  font-size: 14px;
+  width: 100%;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  outline: none;
+  margin: 0;
+  transition: border-color 0.2s;
+}
 
-  .signup-link {
-    color: #6B7280;
-    font-size: 0.875rem;
-    line-height: 1.25rem;
-    text-align: center;
-  }
+.container-register .input-container input:focus {
+  border-color: #FF5722;
+}
 
-  .signup-link a {
-    text-decoration: underline;
+.container-register .submit {
+  display: block;
+  padding: 12px 16px;
+  background-color: #FF5722;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  width: 100%;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: background-color 0.2s;
+  margin-top: 6px;
+}
+
+.container-register .submit:hover {
+  background-color: #e64a19;
+}
+
+.container-register .signup-link {
+  color: #6b7280;
+  font-size: 13px;
+  text-align: center;
+  margin-top: 16px;
+}
+
+.container-register .signup-link a {
+  color: #FF5722;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+  .container-register {
+    flex-direction: column;
+    gap: 24px;
+    padding: 0 16px;
+    margin-bottom: 24px;
   }
+}
+
+@media (max-width: 480px) {
+  .name-row {
+    flex-direction: column;
+    gap: 0;
+  }
+}

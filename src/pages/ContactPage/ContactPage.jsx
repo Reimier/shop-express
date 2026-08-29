@@ -25,45 +25,49 @@ export default function ContactPage() {
   };
 
   return (
-
-    <>
-    <div className="contact" >
-
-        <div className="large-logo" >
-
-            <img src={`${import.meta.env.BASE_URL}large-logo.png`} alt="logo"></img>
-
+    <div className="contact-page-wrapper">
+      <div className="contact">
+        <div className="large-logo">
+          <img src={`${import.meta.env.BASE_URL}large-logo.png`} alt="Shop Express Logo" />
         </div>
 
-    <div className="contact-page">
-      <p id="contact-title" >CONTACT CUSTOMER SERVICE</p>
+        <div className="contact-page">
+          <h2 id="contact-title">CONTACT CUSTOMER SERVICE</h2>
 
-      <form className="contact-form" onSubmit={sendEmail}>
-        <label>Name:</label>
-        <input placeholder="Enter your name" name="name" type="text" required />
+          <form className="contact-form" onSubmit={sendEmail}>
+            <div className="input-container">
+              <label htmlFor="contact-name">Name:</label>
+              <input id="contact-name" placeholder="Enter your name" name="name" type="text" required />
+            </div>
 
-        <label>Email:</label>
-        <input placeholder="Enter your email" name="email" type="email" required />
+            <div className="input-container">
+              <label htmlFor="contact-email">Email:</label>
+              <input id="contact-email" placeholder="Enter your email" name="email" type="email" required />
+            </div>
 
-        <label>Message:</label>
-        <textarea placeholder="What do you want to say?" name="message" rows="6" required></textarea>
+            <div className="input-container">
+              <label htmlFor="contact-message">Message:</label>
+              <textarea
+                id="contact-message"
+                placeholder="What do you want to say?"
+                name="message"
+                rows="5"
+                required
+              ></textarea>
+            </div>
 
-        <button className="submit-btn">Send Message</button>
+            <button type="submit" className="submit-btn">Send Message</button>
 
-        <NavLink to="/">
-        <button className="back-btn" >Go Back</button>
-        </NavLink> 
+            <NavLink to="/" className="back-link">
+              <button type="button" className="back-btn">Go Back</button>
+            </NavLink>
+          </form>
 
-      </form>
+          {status && <p className="status-msg">{status}</p>}
+        </div>
+      </div>
 
-      {status && <p>{status}</p>}
+      <Products />
     </div>
-    </div>
-
-    <Products></Products>
-
-    </>
   );
 }
-
-

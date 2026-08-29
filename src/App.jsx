@@ -45,55 +45,57 @@ function App() {
   }, []);
 
   if (loading) {
-    return null;
+    return (
+      <div style={{ display: "flex", justifyContent: "center", alignItems: "center", minHeight: "100vh", color: "#FF5722", fontWeight: "600", fontSize: "18px" }}>
+        Loading Shop Express...
+      </div>
+    );
   }
 
   return (
-    <>
-      <HashRouter>
-        <ScrollToTop></ScrollToTop>
+    <HashRouter>
+      <ScrollToTop />
+      {!user && (
+        <>
+          <NavBar />
+          <Categories />
+        </>
+      )}
+
+      {user && (
+        <>
+          <NavBar2 />
+          <Categories />
+        </>
+      )}
+
+      <Routes>
         {!user && (
           <>
-            <NavBar />
-            <Categories />
+            <Route path="/login" element={<LoginPage />} />
+            <Route path="/register" element={<RegisterPage />} />
+            <Route path="/contact" element={<ContactPage />} />
+            <Route path="/products/:id" element={<ProductView />} />
+            <Route path="/category/:category" element={<CategoryPage />} />
+            <Route path="/home" element={<HomePage />} />
+            <Route path="/*" element={<Navigate to="/home" />} />
           </>
         )}
 
         {user && (
           <>
-            <NavBar2 />
-            <Categories />
+            <Route path="/home" element={<HomePage />} />
+            <Route path="/products/:id" element={<ProductView />} />
+            <Route path="/contact" element={<ContactPage />} />
+            <Route path="/profile" element={<ProfilePage />} />
+            <Route path="/category/:category" element={<CategoryPage />} />
+            <Route path="/*" element={<Navigate to="/home" />} />
           </>
         )}
-
-        <Routes>
-          {!user && (
-            <>
-              <Route path="/login" element={<LoginPage />} />
-              <Route path="/register" element={<RegisterPage />} />
-              <Route path="/contact" element={<ContactPage />} />
-              <Route path="/products/:id" element={<ProductView />} />
-              <Route path="/category/:category" element={<CategoryPage />} />
-              <Route path="/home" element={<HomePage />} />
-              <Route path="/*" element={<Navigate to="/home" />} />
-            </>
-          )}
-
-          {user && (
-            <>
-              <Route path="/home" element={<HomePage />} />
-              <Route path="/products/:id" element={<ProductView />} />
-              <Route path="/contact" element={<ContactPage />} />
-              <Route path="/profile" element={<ProfilePage />} />
-              <Route path="/category/:category" element={<CategoryPage />} />
-              <Route path="/*" element={<Navigate to="/home" />} />
-            </>
-          )}
-        </Routes>
-      </HashRouter>
+      </Routes>
 
       <Footer />
-    </>
+    </HashRouter>
   );
 }
 

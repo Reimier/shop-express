@@ -16,22 +16,26 @@ export default function CategoryPage() {
   }, [category]);
 
   return (
+    <div className="category-page-wrapper">
+      <div className="category-header-wrap">
+        <h3 id="result-title">
+          Results for category: <span className="highlight-category">"{category}"</span>
+        </h3>
+      </div>
 
-    <>
-    <h3 id="result-title">Results for the category "{category}"</h3>
-    <div className="products-cat">
+      <div className="products-cat">
         <div className="products-cat-container">
-        
-            {products.map(product => 
-            <ProductCard key={product.id} {...product} 
-            />)}  
-        
+          {products && products.length > 0 ? (
+            products.map((product) => (
+              <ProductCard key={product.id} {...product} />
+            ))
+          ) : (
+            <p className="no-products">No products found in this category.</p>
+          )}
         </div>
+      </div>
+
+      <Products />
     </div>
-
-    <Products></Products>
-
-    </>
-
   );
 }

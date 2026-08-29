@@ -25,42 +25,49 @@ export default function LoginPage(){
             });
     }
 
-    return(
-        <>
-
-        <div className="container">
-            
-                    <div className="large-logo" >
-
-                        <img src={`${import.meta.env.BASE_URL}large-logo.png`} alt="logo"></img>
-
-                    </div>
-                    
-            <form className="form">
-                <p className="form-title">Welcome Back!</p>
-
-                <div className="input-container">
-                    <label>Email:</label>
-                    <input onChange={(e)=>setEmail(e.target.value)} type="email" placeholder="Enter email" />
-                </div>
-
-                <div className="input-container">
-                    <label>Password:</label>
-                    <input onChange={(e)=>setPassword(e.target.value)} type="password" placeholder="Enter password" />
-                </div>
-
-                <button onClick={loginUser} className="submit">
-                    Login
-                </button>
-
-                <p className="signup-link">
-                    Don't have an account?
-                    <NavLink to="/register"> Register here</NavLink>
-                </p>
-            </form>
+  return (
+    <div className="auth-page-wrapper">
+      <div className="container">
+        <div className="large-logo">
+          <img src={`${import.meta.env.BASE_URL}large-logo.png`} alt="Shop Express Logo" />
         </div>
-        <Products></Products>
 
-        </>
-    )
+        <form className="form" onSubmit={loginUser}>
+          <h2 className="form-title">Welcome Back!</h2>
+
+          <div className="input-container">
+            <label htmlFor="login-email">Email:</label>
+            <input
+              id="login-email"
+              onChange={(e) => setEmail(e.target.value)}
+              type="email"
+              placeholder="Enter email"
+              required
+            />
+          </div>
+
+          <div className="input-container">
+            <label htmlFor="login-password">Password:</label>
+            <input
+              id="login-password"
+              onChange={(e) => setPassword(e.target.value)}
+              type="password"
+              placeholder="Enter password"
+              required
+            />
+          </div>
+
+          <button type="submit" className="submit">
+            Login
+          </button>
+
+          <p className="signup-link">
+            Don't have an account?
+            <NavLink to="/register"> Register here</NavLink>
+          </p>
+        </form>
+      </div>
+      <Products />
+    </div>
+  );
 }

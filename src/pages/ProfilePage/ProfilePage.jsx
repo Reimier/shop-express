@@ -62,62 +62,97 @@ export default function Setup() {
         auth.signOut();
     }
 
-    return (
-        <>
-            {user && userData &&
+  return (
+    <div className="profile-page-wrapper">
+      {user && userData && (
+        <div className="profile-container">
+          <div className="large-logo">
+            <img src={`${import.meta.env.BASE_URL}large-logo.png`} alt="Shop Express Logo" />
+          </div>
 
-                <div className="profile-container">
+          <div className="profile">
+            <h2 id="prof-title">PROFILE</h2>
 
-                    <div className="large-logo" >
-
-                        <img src={`${import.meta.env.BASE_URL}large-logo.png`} alt="logo"></img>
-
-                    </div>
-
-                    <div className="profile">
-
-                        <h3 id="prof-title" >PROFILE</h3>
-
-                        <div className="profile-edit">
-                            <div className="name">
-                                <div className="input-name">
-
-                                    <label>First Name:</label>
-                                    <input defaultValue={userData.firstName} onChange={(e) => setFirstName(e.target.value)} type="text" placeholder="First Name"/>
-                                </div>
-
-                                <div className="input-name">
-
-                                    <label>Last Name:</label>
-                                    <input defaultValue={userData.lastName} onChange={(e) => setLastName(e.target.value)} type="text" placeholder="Last Name" />
-                                </div>
-                            </div>
-
-                            <label>Contact number::</label>
-                            <input defaultValue={userData.contact} onChange={(e) => setContact(e.target.value)}  type="text" placeholder="Contact Number"  />
-                            <label>City/Region/District:</label>
-                            <input defaultValue={userData.city} onChange={(e) => setCity(e.target.value)}  type="text" placeholder="e.g., Manila"  />
-                            <label>Street/Building name:</label>
-                            <input defaultValue={userData.street} onChange={(e) => setStreet(e.target.value)}  type="text" placeholder="e.g., Rizal street"  />
-                            <label>Unit/Floor:</label>
-                            <input defaultValue={userData.unit} onChange={(e) => setUnit(e.target.value)}  type="text" placeholder="e.g., 143, 3rd floor"  />
-                        </div>
-
-                        <button className="submit" onClick={saveData}>Save</button>
-
-                        <p className="logout-link">
-                            <NavLink to="/" onClick={logOut}>Sign Out</NavLink>
-                        </p>
-
-                    </div>
-
+            <div className="profile-edit">
+              <div className="name-row">
+                <div className="input-container">
+                  <label htmlFor="prof-first">First Name:</label>
+                  <input
+                    id="prof-first"
+                    defaultValue={userData.firstName}
+                    onChange={(e) => setFirstName(e.target.value)}
+                    type="text"
+                    placeholder="First Name"
+                  />
                 </div>
-                
-            }
 
-            <Products />
-            
-        </>
-    );
+                <div className="input-container">
+                  <label htmlFor="prof-last">Last Name:</label>
+                  <input
+                    id="prof-last"
+                    defaultValue={userData.lastName}
+                    onChange={(e) => setLastName(e.target.value)}
+                    type="text"
+                    placeholder="Last Name"
+                  />
+                </div>
+              </div>
 
+              <div className="input-container">
+                <label htmlFor="prof-contact">Contact Number:</label>
+                <input
+                  id="prof-contact"
+                  defaultValue={userData.contact}
+                  onChange={(e) => setContact(e.target.value)}
+                  type="text"
+                  placeholder="Contact Number"
+                />
+              </div>
+
+              <div className="input-container">
+                <label htmlFor="prof-city">City / Region / District:</label>
+                <input
+                  id="prof-city"
+                  defaultValue={userData.city}
+                  onChange={(e) => setCity(e.target.value)}
+                  type="text"
+                  placeholder="e.g., Manila"
+                />
+              </div>
+
+              <div className="input-container">
+                <label htmlFor="prof-street">Street / Building Name:</label>
+                <input
+                  id="prof-street"
+                  defaultValue={userData.street}
+                  onChange={(e) => setStreet(e.target.value)}
+                  type="text"
+                  placeholder="e.g., Rizal street"
+                />
+              </div>
+
+              <div className="input-container">
+                <label htmlFor="prof-unit">Unit / Floor:</label>
+                <input
+                  id="prof-unit"
+                  defaultValue={userData.unit}
+                  onChange={(e) => setUnit(e.target.value)}
+                  type="text"
+                  placeholder="e.g., 143, 3rd floor"
+                />
+              </div>
+            </div>
+
+            <button className="submit" onClick={saveData}>Save</button>
+
+            <p className="logout-link">
+              <NavLink to="/" onClick={logOut}>Sign Out</NavLink>
+            </p>
+          </div>
+        </div>
+      )}
+
+      <Products />
+    </div>
+  );
 }

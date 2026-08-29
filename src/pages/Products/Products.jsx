@@ -15,31 +15,13 @@ export default function Products(){
 
     },[]);
 
-    return(
-        <>
-
-
-        <div className="products" >
+    return (
+      <div className="products">
         <div className="product-container">
-
-        {products.map((product)=>{
-
-            return(
-
-                <>
-
-                <ProductCard {...product}/>
-                
-                </>   
-
-            )
-
-        })}
-
-
+          {products.map((product) => (
+            <ProductCard key={product.id} {...product} />
+          ))}
         </div>
-        </div>
-        
-        </>
-    )
+      </div>
+    );
 }
